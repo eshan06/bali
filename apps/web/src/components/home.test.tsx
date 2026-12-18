@@ -299,7 +299,8 @@ describe('Home’s failure line, another way (HomeMoments)', () => {
 describe('Your classes (Main, HomeIdle)', () => {
   it('lists each class once, in the account’s order: its name to its page, its students, its last session and Start…', () => {
     const morning = '2026-10-12T12:05:00.000Z';
-    const friday = '2026-10-09T12:00:00.000Z';
+    // Noon on Friday where the test runs: 12:00 UTC is already Saturday from UTC+12 on.
+    const friday = new Date(2026, 9, 9, 12).toISOString();
     home(
       [
         taught('c1', 'Period 1 Biology', { last: morning }),
