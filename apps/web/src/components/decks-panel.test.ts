@@ -29,6 +29,9 @@ const text = (html: string) =>
     .replace(/\s+/g, ' ')
     .trim();
 
+/** Noon on that day where the test runs: the panel writes a deck's day in the browser's time zone. */
+const added = (month: number, day: number) => new Date(2026, month - 1, day, 12).toISOString();
+
 const deck = (n: number, over: Partial<Deck> = {}): Deck => ({
   id: `0199b000-0000-7000-8000-0000000000d${n}`,
   title: '',
@@ -37,16 +40,16 @@ const deck = (n: number, over: Partial<Deck> = {}): Deck => ({
   sha256: String(n).repeat(64),
   pageCount: 12,
   rejection: null,
-  createdAt: '2026-10-06T15:00:00.000Z',
+  createdAt: added(10, 6),
   ...over,
 });
 /** LessonDecks' three, newest first as the API lists them, and two it never shows. */
 const DECKS: Deck[] = [
-  deck(1, { title: 'Factoring quadratics', createdAt: '2026-10-06T15:00:00.000Z' }),
+  deck(1, { title: 'Factoring quadratics', createdAt: added(10, 6) }),
   deck(4, { title: 'Still being checked', status: 'pending', pageCount: null }),
-  deck(2, { title: 'Graphing parabolas', pageCount: 9, createdAt: '2026-10-02T15:00:00.000Z' }),
+  deck(2, { title: 'Graphing parabolas', pageCount: 9, createdAt: added(10, 2) }),
   deck(5, { title: 'A refused one', status: 'rejected', rejection: 'encrypted', pageCount: null }),
-  deck(3, { title: 'Unit 2 review', pageCount: 24, createdAt: '2026-09-28T15:00:00.000Z' }),
+  deck(3, { title: 'Unit 2 review', pageCount: 24, createdAt: added(9, 28) }),
 ];
 const [A, , B, , C] = DECKS as [Deck, Deck, Deck, Deck, Deck];
 const showOf = (d: Deck): SlideChange => ({ deckId: d.id, page: 1 });
